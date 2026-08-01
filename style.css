@@ -15,3 +15,40 @@ h1 {
     font-size: 24px;
     font-weight: 600;
 }
+
+.bar {
+    fill: #4a7ebb;
+}
+
+.value-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: #222;
+}
+
+.count-label {
+    font-size: 11px;
+    fill: rgba(255, 255, 255, 0.85);
+}
+
+.axis text {
+    font-size: 12px;
+    fill: #555;
+}
+
+.y-axis text {
+    font-size: 13px;
+    fill: #222;
+}
+
+.axis path.domain {
+    display: none;
+}
+
+.x-axis .tick line {
+    stroke: #e4e4e4;
+}
+
+.y-axis .tick line {
+    display: none;
+}
