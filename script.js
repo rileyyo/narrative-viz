@@ -188,15 +188,22 @@ function buildScene3(level) {
     return d.experience_level === level;
   });
 
-  const rows = medianByKey(atLevel, function (d) {
+  const all = medianByKey(atLevel, function (d) {
     return d.remote_ratio;
   });
 
-  // Onsite and fully remote sit next to each other so the comparison
-  // that matters is between adjacent bars. Hybrid is placed last.
-  const REMOTE_ORDER = [0, 100, 50];
+  // Decided to exclude hybrid. It holds well under one percent of records at
+  // every experience level, which is too few to compare against
+  // categories holding tens of thousands.
+  const hybrid = all.find(function (d) {
+    return d.key === 50;
+  });
+  const rows = all.filter(function (d) {
+    return d.key !== 50;
+  });
+
   rows.sort(function (a, b) {
-    return REMOTE_ORDER.indexOf(a.key) - REMOTE_ORDER.indexOf(b.key);
+    return a.key - b.key;
   });
 
   const onsite = rows.find(function (d) {
@@ -204,9 +211,6 @@ function buildScene3(level) {
   });
   const remote = rows.find(function (d) {
     return d.key === 100;
-  });
-  const hybrid = rows.find(function (d) {
-    return d.key === 50;
   });
 
   const diff = Math.abs(onsite.median - remote.median);
@@ -217,11 +221,13 @@ function buildScene3(level) {
     labelFor: function (k) {
       return REMOTE_LABELS[k];
     },
-    title: '3. Remote work does not really cost you',
+    title: '3. Where you work from barely matters',
     subtitle:
       'Median salary by work arrangement, ' +
       LEVEL_SHORT[level] +
-      ' only. Hybrid is shown for completeness but rests on very few records.',
+      ' only. Hybrid excluded (' +
+      fmtCount(hybrid.count) +
+      ' records at this level).',
     usesLevel: true,
     annotation: {
       anchorKey: 100,
@@ -229,10 +235,9 @@ function buildScene3(level) {
       headline: 'A gap of ' + d3.format('.1f')(pct) + '%',
       body: [
         'Onsite and fully remote differ by only',
-        fmtSalary(diff) + ' at this level, far less than',
-        'the gaps in the two previous scenes.',
-        'Hybrid (n = ' + fmtCount(hybrid.count) + ') is too thin to draw',
-        'insight from.',
+        fmtSalary(diff) + ' at this level, against the',
+        'roughly twofold gaps in the previous',
+        'two scenes.',
       ],
     },
   };
