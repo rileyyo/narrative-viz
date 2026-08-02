@@ -7,17 +7,37 @@ body {
 }
 
 #container {
-    max-width: 900px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
 h1 {
     font-size: 24px;
     font-weight: 600;
+    margin: 0 0 6px 0;
+}
+
+#intro {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 20px 0;
+    max-width: 640px;
+}
+
+.bar-highlight {
+    fill: #2f5d8f;
+}
+
+.bar-muted {
+    fill: #b9cbdd;
 }
 
 .bar {
-    fill: #4a7ebb;
+    cursor: pointer;
+}
+
+.bar:hover {
+    opacity: 0.85;
 }
 
 .value-label {
@@ -29,6 +49,17 @@ h1 {
 .count-label {
     font-size: 11px;
     fill: rgba(255, 255, 255, 0.85);
+}
+
+.scene-title {
+    font-size: 17px;
+    font-weight: 700;
+    fill: #222;
+}
+
+.scene-subtitle {
+    font-size: 13px;
+    fill: #666;
 }
 
 .axis text {
@@ -51,4 +82,108 @@ h1 {
 
 .y-axis .tick line {
     display: none;
+}
+
+.annotation-connector {
+    stroke: #444;
+    stroke-width: 1;
+}
+
+.annotation-dot {
+    fill: #444;
+}
+
+.annotation-headline {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #222;
+}
+
+.annotation-body {
+    font-size: 12px;
+    fill: #444;
+}
+
+#controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+#controls button,
+.level-btn {
+    font-size: 13px;
+    padding: 7px 14px;
+    border: 1px solid #c3cdd8;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+}
+
+#controls button:hover:not([disabled]),
+.level-btn:hover:not([disabled]) {
+    background: #eef3f8;
+    border-color: #4a7ebb;
+}
+
+#controls button[disabled],
+.level-btn[disabled] {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.level-btn.active {
+    background: #2f5d8f;
+    border-color: #2f5d8f;
+    color: #fff;
+}
+
+#scene-indicator {
+    font-size: 13px;
+    color: #666;
+    min-width: 90px;
+    text-align: center;
+}
+
+#level-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.control-label {
+    font-size: 13px;
+    color: #444;
+}
+
+#hint {
+    font-size: 12px;
+    color: #777;
+    margin-top: 14px;
+}
+
+#source {
+    font-size: 11px;
+    color: #999;
+    margin-top: 28px;
+}
+
+#source a {
+    color: #4a7ebb;
+}
+
+#tooltip {
+    display: none;
+    position: absolute;
+    pointer-events: none;
+    background: #fff;
+    border: 1px solid #c3cdd8;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
